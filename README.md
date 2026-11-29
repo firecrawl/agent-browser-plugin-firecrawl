@@ -1,9 +1,11 @@
 # agent-browser-plugin-firecrawl
 
-A [agent-browser](https://github.com/vercel-labs/agent-browser) plugin that integrates [Firecrawl](https://firecrawl.dev). It speaks the `agent-browser.plugin.v1` stdio protocol and exposes Firecrawl two ways:
+Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one account and one key, and it works in the tools you already use.
 
-- **`browser.provider`** — launches a Firecrawl **cloud browser session** and returns its CDP WebSocket URL, so agent-browser drives Firecrawl's managed Chrome (proxies, anti-bot, persistent login profiles, live view). Firecrawl becomes a remote browser backend, peer to Browserbase/Browserless/Kernel.
-- **`command.run`** — calls Firecrawl's **scrape / search / crawl / map / parse** endpoints directly, without launching a browser session.
+This is an [agent-browser](https://github.com/vercel-labs/agent-browser) plugin that integrates [Firecrawl](https://firecrawl.dev). It speaks the `agent-browser.plugin.v1` stdio protocol and exposes Firecrawl two ways:
+
+- **`browser.provider`** launches a Firecrawl **cloud browser session** and returns its CDP WebSocket URL, so agent-browser drives Firecrawl's managed Chrome, with persistent login profiles and live view. Firecrawl becomes a remote browser backend.
+- **`command.run`** calls Firecrawl's **scrape / search / crawl / map / parse** endpoints directly, without launching a browser session.
 
 ## Requirements
 
@@ -118,7 +120,7 @@ One key serves both the browser provider and the scrape/search/crawl/map command
 
 ### Two auth layers
 
-- **API auth (plugin → Firecrawl):** `FIRECRAWL_API_KEY` env var, or a reused `firecrawl login` session (see above) — same env-var convention as the built-in Browserbase/Browserless/Kernel providers.
+- **API auth (plugin → Firecrawl):** `FIRECRAWL_API_KEY` env var, or a reused `firecrawl login` session (see above), the same env-var convention as agent-browser's built-in browser providers.
 - **Browser auth (session → target site):** Firecrawl **persistent profiles**. Set `FIRECRAWL_PROFILE_NAME` (or pass `profile` in the launch request) to log in once and reuse the session:
 
   ```bash
